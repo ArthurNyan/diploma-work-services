@@ -1,0 +1,29 @@
+{
+  "name": "blog-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@10.11.0",
+  "engines": {
+    "node": ">=20.0.0 <=24.x.x"
+  },
+  "scripts": {
+    "dev": "NX_DAEMON=false NX_ADD_PLUGINS=false NX_ISOLATE_PLUGINS=false nx run-many -t dev --projects=cms,front --parallel",
+    "dev:cms": "NX_DAEMON=false NX_ADD_PLUGINS=false NX_ISOLATE_PLUGINS=false nx run-many -t dev --projects=cms --parallel",
+    "dev:front": "NX_DAEMON=false NX_ADD_PLUGINS=false NX_ISOLATE_PLUGINS=false nx run-many -t dev --projects=front --parallel",
+    "build": "NX_DAEMON=false NX_ADD_PLUGINS=false NX_ISOLATE_PLUGINS=false nx run-many -t build --projects=cms,front --parallel",
+    "build:cms": "NX_DAEMON=false NX_ADD_PLUGINS=false NX_ISOLATE_PLUGINS=false nx run-many -t build --projects=cms --parallel",
+    "build:front": "NX_DAEMON=false NX_ADD_PLUGINS=false NX_ISOLATE_PLUGINS=false nx run-many -t build --projects=front --parallel --skip-nx-cache",
+    "start:cms": "NX_DAEMON=false NX_ADD_PLUGINS=false NX_ISOLATE_PLUGINS=false nx run cms:start",
+    "preview:front": "NX_DAEMON=false NX_ADD_PLUGINS=false NX_ISOLATE_PLUGINS=false nx run front:preview",
+    "smoke:front": "pnpm --dir apps/front smoke:acceptance",
+    "evidence:testing": "bash scripts/collect-testing-evidence.sh",
+    "audit:browser": "node scripts/browser-baseline-audit.cjs",
+    "generate:api": "NX_DAEMON=false NX_ADD_PLUGINS=false NX_ISOLATE_PLUGINS=false nx run front:generate:api",
+    "affected:build": "NX_DAEMON=false NX_ADD_PLUGINS=false NX_ISOLATE_PLUGINS=false nx affected -t build",
+    "affected:lint": "NX_DAEMON=false NX_ADD_PLUGINS=false NX_ISOLATE_PLUGINS=false nx affected -t lint",
+    "affected:test": "NX_DAEMON=false NX_ADD_PLUGINS=false NX_ISOLATE_PLUGINS=false nx affected -t test"
+  },
+  "devDependencies": {
+    "nx": "^20.0.0"
+  }
+}

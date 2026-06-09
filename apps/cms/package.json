@@ -1,0 +1,52 @@
+{
+  "name": "blog-backend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A Strapi application",
+  "scripts": {
+    "build": "strapi build",
+    "console": "strapi console",
+    "deploy": "strapi deploy",
+    "dev": "strapi develop",
+    "docker:build": "docker build --build-arg APP_VERSION=$npm_package_version -f Dockerfile -t app-monorepo-cms:$npm_package_version ../..",
+    "docker:down:db": "docker compose --env-file .env.docker -f compose.yml stop cms-db",
+    "docker:down": "docker compose --env-file .env.docker -f compose.yml down",
+    "docker:up:db": "docker compose --env-file .env.docker -f compose.yml up -d cms-db",
+    "docker:up": "docker compose --env-file .env.docker -f compose.yml up --build -d",
+    "develop": "strapi develop",
+    "start": "strapi start",
+    "strapi": "strapi",
+    "seed:storefront": "node scripts/seed-storefront.js",
+    "seed:vacancies": "node scripts/seed-vacancies.js",
+    "seed:pages": "node scripts/seed-pages.js",
+    "seed:content": "node scripts/seed-content.js",
+    "upgrade": "npx @strapi/upgrade latest",
+    "upgrade:dry": "npx @strapi/upgrade latest --dry"
+  },
+  "dependencies": {
+    "@strapi/plugin-cloud": "5.33.3",
+    "@strapi/plugin-documentation": "5.33.3",
+    "@strapi/plugin-users-permissions": "5.33.3",
+    "@strapi/strapi": "5.33.3",
+    "better-sqlite3": "^12.6.2",
+    "pg": "^8.21.0",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0",
+    "react-router-dom": "^6.0.0",
+    "styled-components": "^6.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "typescript": "^5"
+  },
+  "engines": {
+    "node": ">=20.0.0 <=24.x.x",
+    "npm": ">=6.0.0"
+  },
+  "strapi": {
+    "uuid": "bc6632ba-2288-4545-a0c0-c5311a04f6b9",
+    "installId": "7873d15172fef9080cf2d0258d33e325fa21965276e20e7e9a3aed4f7965c224"
+  }
+}
